@@ -1,27 +1,50 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My First App</title>
-    <link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOH - Home of Hope</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="phone">
+  <div class="logo">🏠 HOH</div>
+  <h2>Home of Hope</h2>
+  <p class="tag">Aashrayam - Empowering Education, Building Hope</p>
 
-    <div class="container">
-        <h1>My To-Do App</h1>
+  <div id="loginBox">
+    <span class="badge">STUDENT</span>
+    <h3>Student Log In</h3>
+    <input id="mobile" placeholder="Mobile Number +91">
+    <input id="pass" type="password" placeholder="Password">
+    <button onclick="login()">Log In</button>
+    <p onclick="showSignup()" class="link">New Student? Sign Up</p>
+  </div>
 
-        <input
-            type="text"
-            id="taskInput"
-            placeholder="Enter your task"
-        >
+  <div id="signupBox" style="display:none">
+    <span class="badge">STUDENT</span>
+    <h3>Student Sign Up</h3>
+    <input id="sname" placeholder="Full Name">
+    <input id="smobile" placeholder="Mobile Number">
+    <input id="spass" type="password" placeholder="Password - Min 4 chars">
+    <button onclick="signup()">Create Account</button>
+    <p onclick="showLogin()" class="link">Already have account? Log In</p>
+  </div>
 
-        <button onclick="addTask()">Add Task</button>
-
-        <ul id="taskList"></ul>
+  <div id="dashBox" style="display:none">
+    <div class="profileCard">
+      <b id="dName">Rajkumar</b><br>
+      <span id="dCourse">BTech - CSM (AiML) - Year 1 - Sec C</span><br>
+      <span>SRI DATTA INSTITUTE, Rangareddy</span>
+      <div class="bar"><div class="fill">50% Profile Complete</div></div>
     </div>
-
-    <script src="script.js"></script>
+    <button class="card" onclick="alert('My Profile - Coming in Step 2')">✅ My Profile - Completed</button>
+    <button class="card" onclick="alert('My Marks - Coming in Step 2')">📝 My Marks - Test, Mid, Sem</button>
+    <button class="card" onclick="alert('My Certificates - Coming in Step 2')">📄 My Certificates - Uploads</button>
+    <button class="card red" onclick="alert('Medical - Private')">🔒 My Medical Details - Confidential</button>
+    <button class="card" onclick="alert('Fees - Coming in Step 2')">💰 My Fees - Not Paid</button>
+    <button class="logout" onclick="logout()">Logout</button>
+  </div>
+</div>
+<script src="script.js"></script>
 </body>
 </html>

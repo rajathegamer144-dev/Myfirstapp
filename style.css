@@ -1,24 +1,15 @@
-function addTask() {
-
-    const input = document.getElementById("taskInput");
-    const taskList = document.getElementById("taskList");
-
-    const task = input.value.trim();
-
-    if (task === "") {
-        alert("Please enter a task!");
-        return;
-    }
-
-    const li = document.createElement("li");
-
-    li.textContent = task;
-
-    li.onclick = function() {
-        li.remove();
-    };
-
-    taskList.appendChild(li);
-
-    input.value = "";
-}
+body{background:#0055A5;font-family:Arial;display:flex;justify-content:center;padding:20px;margin:0}
+.phone{background:#FFFBF2;width:380px;border-radius:20px;padding:20px;text-align:center}
+.logo{font-size:50px}
+h2{color:#0081A7;margin:5px}
+.tag{color:#666;font-size:13px}
+.badge{background:#00C853;color:white;padding:4px 12px;border-radius:20px;font-size:12px}
+input{width:90%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #ccc;font-size:15px}
+button{width:95%;padding:12px;background:#FF9F1C;color:white;border:none;border-radius:10px;font-size:16px;margin:8px 0;cursor:pointer}
+.link{color:#0081A7;cursor:pointer;font-size:14px}
+.profileCard{background:#0081A7;color:white;padding:15px;border-radius:15px;text-align:left}
+.bar{background:white;border-radius:10px;margin-top:10px;overflow:hidden}
+.fill{background:#FF9F1C;color:white;padding:4px;font-size:12px;width:50%}
+.card{background:white;color:black;border:1px solid #ddd;text-align:left}
+.red{background:#FFE5E5}
+.logout{background:#666}
