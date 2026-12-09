@@ -10,7 +10,7 @@ body{background:#fff;color:#1a1a1a;line-height:1.6}
 .topbar{background:#0B2C4A;color:#fff;text-align:center;padding:9px;font-size:13px}
 header{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:16px 20px}
 .logo{font-size:26px;font-weight:800;color:#0B2C4A}
-.logo span{font-size:13px;font-weight:400;color:#666;display:block;margin-top:-4px}
+.logo span{font-size:13px;font-weight:400;color:#666;display:block}
 nav a{margin:0 14px;text-decoration:none;color:#333;font-weight:600;font-size:15px}
 .btn{background:#FF8A00;color:#fff;padding:11px 22px;border-radius:30px;border:none;font-weight:700;cursor:pointer;font-size:15px}
 .btn-blue{background:#0B2C4A}
@@ -35,79 +35,116 @@ section .sub{text-align:center;color:#666;margin:10px 0 35px}
 .story{display:flex;gap:18px;align-items:center;background:#fff;border-radius:18px;padding:18px;box-shadow:0 4px 20px rgba(0,0,0,0.06)}
 .avatar{width:60px;height:60px;border-radius:50%;background:#FF8A00;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800}
 footer{background:#0B2C4A;color:#fff;text-align:center;padding:28px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:none;justify-content:center;align-items:center;z-index:99}
-.modal-box{background:#fff;padding:28px;border-radius:18px;width:360px;text-align:center}
-.modal-box input,.modal-box select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:none;justify-content:center;align-items:center;z-index:99;padding:15px}
+.modal-box{background:#fff;padding:28px;border-radius:18px;width:400px;max-height:90vh;overflow:auto;text-align:center}
+.modal-box input,.modal-box select,.modal-box textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}
+.modal-box label{text-align:left;display:block;font-weight:700;font-size:13px;margin-top:6px}
 #dashboard{display:none;max-width:1200px;margin:auto;padding:40px 20px}
 .dash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
+.small{font-size:13px;color:#888}
 @media(max-width:800px){.hero{grid-template-columns:1fr}.hero h1{font-size:36px}.grid,.dash-grid{grid-template-columns:1fr}nav a{display:none}}
 </style>
 </head>
 <body>
 <div class="topbar">Sri Sathya Sai Seva Organisation &nbsp;|&nbsp; Hyderabad, Telangana &nbsp;|&nbsp; info@homeofhope.org</div>
-<header>
-<div class="logo">🏠 HOH <span>Home of Hope - Aashrayam</span></div>
-<nav><a href="#home">Home</a><a href="#about">About</a><a href="#programs">Programs</a><a href="#students">Students</a><button class="btn" onclick="openLogin()">Login →</button></nav>
-</header>
+<header><div class="logo">🏠 HOH <span>Home of Hope - Aashrayam</span></div><nav><a href="#home">Home</a><a href="#about">About</a><a href="#programs">Programs</a><a href="#students">Students</a><button class="btn" onclick="openLogin()">Login →</button></nav></header>
 
-<div class="hero" id="home">
-<div>
-<span class="badge">✦ TRUSTED NGO • SINCE 2010</span>
-<h1>Empowering Education,<br>Building <em>Hope.</em></h1>
-<p>Home of Hope supports orphan & needy students with Education, Hostel, Food, Medical & Career Guidance — from School to Job.</p>
-<button class="btn" onclick="openLogin()">🎓 Student Login</button>
-<button class="btn btn-blue" onclick="openSignup()">Join as Student →</button>
-<div class="stats"><div><b>500+</b><br><span>Students Helped</span></div><div><b>50+</b><br><span>Colleges</span></div><div><b>100%</b><br><span>Free Support</span></div></div>
-</div>
-<div><img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=900&q=80"></div>
-</div>
+<div class="hero" id="home"><div><span class="badge">✦ TRUSTED NGO • SINCE 2010</span><h1>Empowering Education,<br>Building <em>Hope.</em></h1><p>Home of Hope supports orphan & needy students with Education, Hostel, Food, Medical & Career Guidance — from School to Job.</p><button class="btn" onclick="openLogin()">🎓 Student Login</button><button class="btn btn-blue" onclick="openSignup()">Join as Student →</button><div class="stats"><div><b>500+</b><br><span>Students Helped</span></div><div><b>50+</b><br><span>Colleges</span></div><div><b>100%</b><br><span>Free Support</span></div></div></div><div><img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=900&q=80"></div></div>
 
-<section id="about"><h2>Why Home of Hope?</h2><p class="sub">We don't just give money. We give a family, a home, and a future.</p>
-<div class="grid">
-<div class="card"><h3>🎓 Education</h3><p>School to BTech, Nursing, Degree — Full fees, books, laptop support.</p></div>
-<div class="card"><h3>🏠 Hostel & Food</h3><p>Safe hostel, daily food, medical care for all HOH students.</p></div>
-<div class="card"><h3>💼 Career & Job</h3><p>Skill training, Internship, Placement support after graduation.</p></div>
-</div></section>
+<section id="about"><h2>Why Home of Hope?</h2><p class="sub">We don't just give money. We give a family, a home, and a future.</p><div class="grid"><div class="card"><h3>🎓 Education</h3><p>School to BTech, Nursing, Degree — Full fees, books, laptop support.</p></div><div class="card"><h3>🏠 Hostel & Food</h3><p>Safe hostel, daily food, medical care for all HOH students.</p></div><div class="card"><h3>💼 Career & Job</h3><p>Skill training, Internship, Placement support after graduation.</p></div></div></section>
 
-<section id="programs" class="grey"><h2>Our Programs</h2><p class="sub">Choose your path. We will walk with you.</p>
-<div class="grid">
-<div class="card"><h3>📚 School Support</h3><p>Class 1 to 10 — Fees, Uniform, Books.</p><button onclick="openLogin()">Apply Now →</button></div>
-<div class="card"><h3>🎓 College Support</h3><p>Inter, Degree, BTech, Nursing — Full Support.</p><button onclick="openLogin()">Apply Now →</button></div>
-<div class="card"><h3>🏥 Medical Support</h3><p>Health checkup, Emergency, Confidential Care.</p><button onclick="openLogin()">Apply Now →</button></div>
-</div></section>
+<section id="programs" class="grey"><h2>Our Programs</h2><p class="sub">Choose your path. We will walk with you.</p><div class="grid"><div class="card"><h3>📚 School Support</h3><p>Class 1 to 10 — Fees, Uniform, Books.</p><button onclick="openLogin()">Apply Now →</button></div><div class="card"><h3>🎓 College Support</h3><p>Inter, Degree, BTech, Nursing — Full Support.</p><button onclick="openLogin()">Apply Now →</button></div><div class="card"><h3>🏥 Medical Support</h3><p>Health checkup, Emergency, Confidential Care.</p><button onclick="openLogin()">Apply Now →</button></div></div></section>
 
 <section id="dashboard">
 <h2>Welcome, <span id="dName">Rajkumar</span> 👋</h2><p id="dCourse" style="text-align:center">BTech - CSM (AiML) | SRI DATTA INSTITUTE, Rangareddy</p>
+<p id="dProfileLine" style="text-align:center;color:#666;font-size:14px"></p>
 <div class="dash-grid">
-<div class="card"><h3>✅ My Profile</h3><p>50% Complete — Update now</p><button>Open →</button></div>
-<div class="card"><h3>📝 My Marks</h3><p>Maths 85, Physics 78, Chemistry 92</p><button>Open →</button></div>
-<div class="card"><h3>📄 Certificates</h3><p>2 Uploaded, 1 Pending Verify</p><button>Open →</button></div>
-<div class="card"><h3>🔒 Medical</h3><p>Private — Only You + Admin</p><button>Open →</button></div>
-<div class="card"><h3>💰 My Fees</h3><p>Pending ₹30,000 — Not Paid</p><button>Open →</button></div>
+<div class="card"><h3>✅ My Profile</h3><p id="profileText">50% Complete — Update now</p><button onclick="openEdit('profileModal')">Edit Profile →</button></div>
+<div class="card"><h3>📝 My Marks</h3><p id="marksText">Maths 85, Physics 78, Chemistry 92</p><button onclick="openEdit('marksModal')">Edit Marks →</button></div>
+<div class="card"><h3>📄 Certificates</h3><p id="certText">2 Uploaded, 1 Pending Verify</p><button onclick="openEdit('certModal')">Edit Certificates →</button></div>
+<div class="card"><h3>🔒 Medical</h3><p id="medicalText">Private — Only You + Admin</p><button onclick="openEdit('medicalModal')">Edit Medical →</button></div>
+<div class="card"><h3>💰 My Fees</h3><p id="feesText">Pending ₹30,000 — Not Paid</p><button onclick="openEdit('feesModal')">Edit Fees →</button></div>
 <div class="card"><h3>👨‍💼 Admin</h3><p>Manager View — All Students</p><button onclick="alert('Admin: Rajkumar, Priya, Arjun - Total 3 Students')">Open →</button></div>
 </div>
 <center><button class="btn" style="background:#666;margin-top:20px" onclick="location.reload()">Logout</button></center>
 </section>
 
-<section id="students"><h2>Success Stories</h2><p class="sub">Real students. Real hope.</p>
-<div class="grid">
-<div class="story"><div class="avatar">R</div><div><b>Rajkumar</b><br>BTech CSM AiML<br>SRI DATTA Institute</div></div>
-<div class="story"><div class="avatar" style="background:#0B6AB0">P</div><div><b>Priya</b><br>BSc Nursing<br>95% Marks</div></div>
-<div class="story"><div class="avatar" style="background:#00A651">A</div><div><b>Arjun</b><br>BTech CSE<br>Placed in IT Company</div></div>
-</div></section>
+<section id="students"><h2>Success Stories</h2><p class="sub">Real students. Real hope.</p><div class="grid"><div class="story"><div class="avatar">R</div><div><b>Rajkumar</b><br>BTech CSM AiML<br>SRI DATTA Institute</div></div><div class="story"><div class="avatar" style="background:#0B6AB0">P</div><div><b>Priya</b><br>BSc Nursing<br>95% Marks</div></div><div class="story"><div class="avatar" style="background:#00A651">A</div><div><b>Arjun</b><br>BTech CSE<br>Placed in IT Company</div></div></div></section>
 
 <footer><h3>🏠 Home of Hope - Aashrayam</h3><p>Hyderabad, Telangana - 500001 | +91 99999 99999 | info@homeofhope.org</p><p style="margin-top:10px;font-size:13px;opacity:0.7">© 2026 Home of Hope | Made with ❤️ for Students</p></footer>
 
-<div id="loginModal" class="modal"><div class="modal-box"><h2>Login</h2><p style="font-size:13px;color:#666">Student: 9999999999 / 1234<br>Admin: 8888888888 / 1234</p><select id="role"><option value="student">Student</option><option value="admin">Admin</option></select><input id="mobile" placeholder="Mobile Number"><input id="pass" type="password" placeholder="Password"><button class="btn" style="width:100%" onclick="doLogin()">Login</button><p onclick="closeLogin()" style="cursor:pointer;color:#0B6AB0;margin-top:10px">Close ✕</p><p onclick="openSignup()" style="cursor:pointer">New? Sign Up</p></div></div>
-<div id="signupModal" class="modal"><div class="modal-box"><h2>Student Sign Up</h2><input id="sname" placeholder="Full Name"><input id="smobile" placeholder="Mobile Number"><input id="scollege" placeholder="College Name"><input id="spass" type="password" placeholder="Password"><button class="btn" style="width:100%" onclick="doSignup()">Create Account</button><p onclick="closeSignup()" style="cursor:pointer;color:#0B6AB0;margin-top:10px">Close ✕</p></div></div>
+<!-- LOGIN / SIGNUP -->
+<div id="loginModal" class="modal"><div class="modal-box"><h2>Login</h2><p style="font-size:13px;color:#666">Student: 9999999999 / 1234<br>Admin: 8888888888 / 1234</p><select id="role"><option value="student">Student</option><option value="admin">Admin</option></select><input id="mobile" placeholder="Mobile Number"><input id="pass" type="password" placeholder="Password"><button class="btn" style="width:100%" onclick="doLogin()">Login</button><p onclick="closeModal('loginModal')" style="cursor:pointer;color:#0B6AB0;margin-top:10px">Close ✕</p><p onclick="openSignup()" style="cursor:pointer">New? Sign Up</p></div></div>
+<div id="signupModal" class="modal"><div class="modal-box"><h2>Student Sign Up</h2><input id="sname" placeholder="Full Name"><input id="smobile" placeholder="Mobile Number"><input id="scollege" placeholder="College Name"><input id="spass" type="password" placeholder="Password"><button class="btn" style="width:100%" onclick="doSignup()">Create Account</button><p onclick="closeModal('signupModal')" style="cursor:pointer;color:#0B6AB0;margin-top:10px">Close ✕</p></div></div>
+
+<!-- EDIT PROFILE -->
+<div id="profileModal" class="modal"><div class="modal-box"><h2>✏️ Edit My Profile</h2><label>Full Name</label><input id="eName" placeholder="Rajkumar"><label>Father Name</label><input id="eFather" placeholder="Father Name"><label>Mobile</label><input id="eMobile" placeholder="Mobile"><label>College</label><input id="eCollege" placeholder="SRI DATTA INSTITUTE"><label>Course</label><input id="eCourse" placeholder="BTech CSM AiML Year 1 Sec C"><label>Address</label><textarea id="eAddress" placeholder="Your Address"></textarea><button class="btn" style="width:100%" onclick="saveProfile()">Save Profile ✅</button><p onclick="closeModal('profileModal')" style="cursor:pointer;color:#0B6AB0;margin-top:10px">Close ✕</p></div></div>
+
+<!-- EDIT MARKS -->
+<div id="marksModal" class="modal"><div class="modal-box"><h2>✏️ Edit My Marks</h2><label>Maths</label><input id="mMaths" placeholder="85"><label>Physics</label><input id="mPhysics" placeholder="78"><label>Chemistry</label><input id="mChem" placeholder="92"><label>English</label><input id="mEng" placeholder="88"><label>Computer / Other</label><input id="mOther" placeholder="90"><button class="btn" style="width:100%" onclick="saveMarks()">Save Marks ✅</button><p onclick="closeModal('marksModal')" style="cursor:pointer;color:#0B6AB0;margin-top:10px">Close ✕</p></div></div>
+
+<!-- EDIT CERTIFICATES -->
+<div id="certModal" class="modal"><div class="modal-box"><h2>✏️ My Certificates</h2><label>Certificate 1</label><input id="c1" placeholder="SSC Certificate"><label>Certificate 2</label><input id="c2" placeholder="Inter Certificate"><label>Certificate 3</label><input id="c3" placeholder="Aadhar / Other"><label>Upload File</label><input type="file"><p class="small">File upload is demo - name will be saved.</p><button class="btn" style="width:100%" onclick="saveCert()">Save Certificates ✅</button><p onclick="closeModal('certModal')" style="cursor:pointer;color:#0B6AB0;margin-top:10px">Close ✕</p></div></div>
+
+<!-- EDIT MEDICAL -->
+<div id="medicalModal" class="modal"><div class="modal-box"><h2>🔒 Edit Medical - Private</h2><p class="small">Only You + Admin can see this.</p><label>Blood Group</label><input id="medBlood" placeholder="O+ / B+"><label>Allergy / Disease</label><input id="medAllergy" placeholder="None / Asthma"><label>Emergency Contact</label><input id="medEmergency" placeholder="Father Mobile"><label>Doctor / Hospital</label><input id="medDoctor" placeholder="Doctor Name"><button class="btn" style="width:100%" onclick="saveMedical()">Save Medical - Private ✅</button><p onclick="closeModal('medicalModal')" style="cursor:pointer;color:#0B6AB0;margin-top:10px">Close ✕</p></div></div>
+
+<!-- EDIT FEES -->
+<div id="feesModal" class="modal"><div class="modal-box"><h2>✏️ Edit My Fees</h2><label>Total Fees ₹</label><input id="fTotal" placeholder="50000"><label>Paid ₹</label><input id="fPaid" placeholder="20000"><label>Status</label><select id="fStatus"><option>Not Paid</option><option>Partially Paid</option><option>Paid ✅</option></select><button class="btn" style="width:100%" onclick="saveFees()">Save Fees ✅</button><p onclick="closeModal('feesModal')" style="cursor:pointer;color:#0B6AB0;margin-top:10px">Close ✕</p></div></div>
 
 <script>
 function openLogin(){document.getElementById('loginModal').style.display='flex'}
-function closeLogin(){document.getElementById('loginModal').style.display='none'}
-function openSignup(){closeLogin();document.getElementById('signupModal').style.display='flex'}
-function closeSignup(){document.getElementById('signupModal').style.display='none'}
-function doSignup(){let n=document.getElementById('sname').value,m=document.getElementById('smobile').value,c=document.getElementById('scollege').value,p=document.getElementById('spass').value;if(!n||!m||!p){alert('Fill Name, Mobile, Password');return}localStorage.setItem('hoh_name',n);localStorage.setItem('hoh_mobile',m);localStorage.setItem('hoh_college',c);localStorage.setItem('hoh_pass',p);alert('Account Created! Now Login');closeSignup();openLogin()}
-function doLogin(){let role=document.getElementById('role').value,m=document.getElementById('mobile').value,p=document.getElementById('pass').value;if(role==='student'&&((m==='9999999999'&&p==='1234')||(m===localStorage.getItem('hoh_mobile')&&p===localStorage.getItem('hoh_pass')&&m!==''))){closeLogin();document.getElementById('dashboard').style.display='block';document.getElementById('dashboard').scrollIntoView();if(m!=='9999999999'){document.getElementById('dName').innerText=localStorage.getItem('hoh_name');document.getElementById('dCourse').innerText=localStorage.getItem('hoh_college')}alert('Welcome Student ✅');return}if(role==='admin'&&m==='8888888888'&&p==='1234'){closeLogin();document.getElementById('dashboard').style.display='block';document.getElementById('dashboard').scrollIntoView();document.getElementById('dName').innerText='Admin - Manager';document.getElementById('dCourse').innerText='Admin Dashboard - Total Students: 3';alert('Welcome Admin ✅');return}alert('Wrong! Student: 9999999999/1234 Admin: 8888888888/1234')}
+function closeModal(id){document.getElementById(id).style.display='none'}
+function openEdit(id){document.getElementById(id).style.display='flex';loadAll()}
+function openSignup(){closeModal('loginModal');document.getElementById('signupModal').style.display='flex'}
+function loadAll(){
+  let p=JSON.parse(localStorage.getItem('hoh_profile')||'{}');
+  if(p.name) document.getElementById('eName').value=p.name;
+  if(p.father) document.getElementById('eFather').value=p.father;
+  if(p.mobile) document.getElementById('eMobile').value=p.mobile;
+  if(p.college) document.getElementById('eCollege').value=p.college;
+  if(p.course) document.getElementById('eCourse').value=p.course;
+  if(p.address) document.getElementById('eAddress').value=p.address;
+  let mk=JSON.parse(localStorage.getItem('hoh_marks')||'{}');
+  if(mk.maths) document.getElementById('mMaths').value=mk.maths;
+  if(mk.physics) document.getElementById('mPhysics').value=mk.physics;
+  if(mk.chem) document.getElementById('mChem').value=mk.chem;
+  if(mk.eng) document.getElementById('mEng').value=mk.eng;
+  if(mk.other) document.getElementById('mOther').value=mk.other;
+  let c=JSON.parse(localStorage.getItem('hoh_cert')||'{}');
+  if(c.c1) document.getElementById('c1').value=c.c1;
+  if(c.c2) document.getElementById('c2').value=c.c2;
+  if(c.c3) document.getElementById('c3').value=c.c3;
+  let med=JSON.parse(localStorage.getItem('hoh_medical')||'{}');
+  if(med.blood) document.getElementById('medBlood').value=med.blood;
+  if(med.allergy) document.getElementById('medAllergy').value=med.allergy;
+  if(med.emergency) document.getElementById('medEmergency').value=med.emergency;
+  if(med.doctor) document.getElementById('medDoctor').value=med.doctor;
+  let f=JSON.parse(localStorage.getItem('hoh_fees')||'{}');
+  if(f.total) document.getElementById('fTotal').value=f.total;
+  if(f.paid) document.getElementById('fPaid').value=f.paid;
+  if(f.status) document.getElementById('fStatus').value=f.status;
+}
+function refreshDisplay(){
+  let p=JSON.parse(localStorage.getItem('hoh_profile')||'{}');
+  if(p.name){document.getElementById('dName').innerText=p.name;document.getElementById('profileText').innerText=p.name+' | '+ (p.course||'')+' | '+(p.college||'');document.getElementById('dProfileLine').innerText='Father: '+(p.father||'-')+' | Mobile: '+(p.mobile||'-')+' | '+ (p.address||'')}
+  let mk=JSON.parse(localStorage.getItem('hoh_marks')||'{}');
+  if(mk.maths){document.getElementById('marksText').innerText='Maths '+mk.maths+', Physics '+mk.physics+', Chemistry '+mk.chem+', English '+mk.eng+', Other '+mk.other}
+  let c=JSON.parse(localStorage.getItem('hoh_cert')||'{}');
+  if(c.c1){document.getElementById('certText').innerText=c.c1+' | '+c.c2+' | '+c.c3}
+  let med=JSON.parse(localStorage.getItem('hoh_medical')||'{}');
+  if(med.blood){document.getElementById('medicalText').innerText='Blood: '+med.blood+' | Allergy: '+med.allergy+' | Emergency: '+med.emergency}
+  let f=JSON.parse(localStorage.getItem('hoh_fees')||'{}');
+  if(f.total){let pend=Number(f.total)-Number(f.paid);document.getElementById('feesText').innerText='Total ₹'+f.total+' | Paid ₹'+f.paid+' | Pending ₹'+pend+' - '+f.status}
+}
+function saveProfile(){let p={name:document.getElementById('eName').value,father:document.getElementById('eFather').value,mobile:document.getElementById('eMobile').value,college:document.getElementById('eCollege').value,course:document.getElementById('eCourse').value,address:document.getElementById('eAddress').value};localStorage.setItem('hoh_profile',JSON.stringify(p));localStorage.setItem('hoh_name',p.name);refreshDisplay();closeModal('profileModal');alert('Profile Saved ✅')}
+function saveMarks(){let mk={maths:document.getElementById('mMaths').value,physics:document.getElementById('mPhysics').value,chem:document.getElementById('mChem').value,eng:document.getElementById('mEng').value,other:document.getElementById('mOther').value};localStorage.setItem('hoh_marks',JSON.stringify(mk));refreshDisplay();closeModal('marksModal');alert('Marks Saved ✅')}
+function saveCert(){let c={c1:document.getElementById('c1').value,c2:document.getElementById('c2').value,c3:document.getElementById('c3').value};localStorage.setItem('hoh_cert',JSON.stringify(c));refreshDisplay();closeModal('certModal');alert('Certificates Saved ✅')}
+function saveMedical(){let med={blood:document.getElementById('medBlood').value,allergy:document.getElementById('medAllergy').value,emergency:document.getElementById('medEmergency').value,doctor:document.getElementById('medDoctor').value};localStorage.setItem('hoh_medical',JSON.stringify(med));refreshDisplay();closeModal('medicalModal');alert('Medical Saved - Private 🔒')}
+function saveFees(){let f={total:document.getElementById('fTotal').value,paid:document.getElementById('fPaid').value,status:document.getElementById('fStatus').value};localStorage.setItem('hoh_fees',JSON.stringify(f));refreshDisplay();closeModal('feesModal');alert('Fees Saved ✅')}
+function doSignup(){let n=document.getElementById('sname').value,m=document.getElementById('smobile').value,c=document.getElementById('scollege').value,p=document.getElementById('spass').value;if(!n||!m||!p){alert('Fill Name, Mobile, Password');return}localStorage.setItem('hoh_name',n);localStorage.setItem('hoh_mobile',m);localStorage.setItem('hoh_college',c);localStorage.setItem('hoh_pass',p);alert('Account Created! Now Login');closeModal('signupModal');openLogin()}
+function doLogin(){let role=document.getElementById('role').value,m=document.getElementById('mobile').value,p=document.getElementById('pass').value;if(role==='student'&&((m==='9999999999'&&p==='1234')||(m===localStorage.getItem('hoh_mobile')&&p===localStorage.getItem('hoh_pass')&&m!==''))){closeModal('loginModal');document.getElementById('dashboard').style.display='block';document.getElementById('dashboard').scrollIntoView();if(m!=='9999999999'){document.getElementById('dName').innerText=localStorage.getItem('hoh_name');document.getElementById('dCourse').innerText=localStorage.getItem('hoh_college')}refreshDisplay();alert('Welcome Student ✅');return}if(role==='admin'&&m==='8888888888'&&p==='1234'){closeModal('loginModal');document.getElementById('dashboard').style.display='block';document.getElementById('dashboard').scrollIntoView();document.getElementById('dName').innerText='Admin - Manager';document.getElementById('dCourse').innerText='Admin Dashboard - Total Students: 3';refreshDisplay();alert('Welcome Admin ✅');return}alert('Wrong! Student: 9999999999/1234 Admin: 8888888888/1234')}
+refreshDisplay();
 </script>
 </body>
 </html>
