@@ -1,132 +1,113 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HOH - Home of Hope | Aashrayam</title>
-<link rel="stylesheet" href="style.css">
+<title>Home of Hope - HOH | Empowering Education</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#fff;color:#1a1a1a;line-height:1.6}
+.topbar{background:#0B2C4A;color:#fff;text-align:center;padding:9px;font-size:13px}
+header{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:16px 20px}
+.logo{font-size:26px;font-weight:800;color:#0B2C4A}
+.logo span{font-size:13px;font-weight:400;color:#666;display:block;margin-top:-4px}
+nav a{margin:0 14px;text-decoration:none;color:#333;font-weight:600;font-size:15px}
+.btn{background:#FF8A00;color:#fff;padding:11px 22px;border-radius:30px;border:none;font-weight:700;cursor:pointer;font-size:15px}
+.btn-blue{background:#0B2C4A}
+.hero{max-width:1200px;margin:20px auto;display:grid;grid-template-columns:1.1fr 1fr;gap:30px;padding:0 20px;align-items:center}
+.hero h1{font-size:52px;line-height:1.05;color:#0B2C4A}
+.hero h1 em{color:#FF8A00;font-style:normal}
+.hero p{color:#555;margin:18px 0;font-size:17px}
+.badge{background:#E8F5FF;color:#0B6AB0;padding:7px 14px;border-radius:20px;font-size:13px;font-weight:700}
+.hero img{width:100%;height:420px;object-fit:cover;border-radius:22px}
+.stats{display:flex;gap:25px;margin-top:22px}
+.stats b{font-size:28px;color:#0B2C4A}
+.stats span{color:#777;font-size:13px}
+section{max-width:1200px;margin:auto;padding:60px 20px}
+section h2{text-align:center;font-size:34px;color:#0B2C4A}
+section .sub{text-align:center;color:#666;margin:10px 0 35px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border:1px solid #eee;border-radius:18px;padding:26px;box-shadow:0 4px 20px rgba(0,0,0,0.06)}
+.card h3{margin-bottom:8px}
+.card p{color:#666;font-size:15px}
+.card button{margin-top:14px;background:#0B2C4A;color:#fff;padding:10px 18px;border:none;border-radius:20px;cursor:pointer}
+.grey{background:#F7F8FA}
+.story{display:flex;gap:18px;align-items:center;background:#fff;border-radius:18px;padding:18px;box-shadow:0 4px 20px rgba(0,0,0,0.06)}
+.avatar{width:60px;height:60px;border-radius:50%;background:#FF8A00;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800}
+footer{background:#0B2C4A;color:#fff;text-align:center;padding:28px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:none;justify-content:center;align-items:center;z-index:99}
+.modal-box{background:#fff;padding:28px;border-radius:18px;width:360px;text-align:center}
+.modal-box input,.modal-box select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}
+#dashboard{display:none;max-width:1200px;margin:auto;padding:40px 20px}
+.dash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.hero h1{font-size:36px}.grid,.dash-grid{grid-template-columns:1fr}nav a{display:none}}
+</style>
 </head>
 <body>
-
-<!-- TOP BAR -->
-<div class="topbar">📞 +91 99999 99999 &nbsp; | &nbsp; ✉️ info@homeofhope.org &nbsp; | &nbsp; 📍 Hyderabad, Telangana</div>
-
-<!-- NAVBAR -->
-<nav>
-  <div class="logo">🏠 <b>HOH</b> <span>Home of Hope</span></div>
-  <div class="menu">
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#programs">Programs</a>
-    <a href="#students">Students</a>
-    <a href="#contact">Contact</a>
-    <button onclick="openLogin()">Login</button>
-  </div>
-</nav>
-
-<!-- HERO - BIG -->
-<header id="home">
-  <div class="hero-text">
-    <span class="pill">✨ Sri Sathya Sai Seva Organisation</span>
-    <h1>Empowering Education,<br>Building <span>Hope.</span></h1>
-    <p>Home of Hope - Aashrayam supports orphan & needy students with Education, Hostel, Food, Medical & Career Guidance from School to Job.</p>
-    <button class="orange" onclick="openLogin()">🎓 Student Login</button>
-    <button class="white" onclick="openSignup()">Join As Student →</button>
-    <div class="stats">
-      <div><b>500+</b><br>Students Helped</div>
-      <div><b>50+</b><br>Colleges</div>
-      <div><b>100%</b><br>Free Support</div>
-    </div>
-  </div>
-  <div class="hero-img">
-    <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=800&q=80" alt="Students">
-    <div class="float-card">✅ <b>Rajkumar</b><br>BTech CSM - SRI DATTA<br>Profile 50% Complete</div>
-  </div>
+<div class="topbar">Sri Sathya Sai Seva Organisation &nbsp;|&nbsp; Hyderabad, Telangana &nbsp;|&nbsp; info@homeofhope.org</div>
+<header>
+<div class="logo">🏠 HOH <span>Home of Hope - Aashrayam</span></div>
+<nav><a href="#home">Home</a><a href="#about">About</a><a href="#programs">Programs</a><a href="#students">Students</a><button class="btn" onclick="openLogin()">Login →</button></nav>
 </header>
 
-<!-- ABOUT -->
-<section id="about">
-  <h2>About Home of Hope</h2>
-  <p class="sub">We don't just give money. We give a family, a home, and a future.</p>
-  <div class="grid3">
-    <div class="card"><h3>🎓 Education</h3><p>School to BTech, Nursing, Degree - Full fees, books, laptop support.</p></div>
-    <div class="card"><h3>🏠 Hostel & Food</h3><p>Safe hostel, daily food, medical care for all HOH students.</p></div>
-    <div class="card"><h3>💼 Career & Job</h3><p>Skill training, Internship, Placement support after graduation.</p></div>
-  </div>
-</section>
-
-<!-- PROGRAMS -->
-<section id="programs" class="grey-bg">
-  <h2>Our Programs</h2>
-  <div class="grid3">
-    <div class="card"><h3>📚 School Support</h3><p>Class 1 to 10 - Fees, Uniform, Books</p><button onclick="openLogin()">Apply Now</button></div>
-    <div class="card"><h3>🎓 College Support</h3><p>Inter, Degree, BTech, Nursing - Full Support</p><button onclick="openLogin()">Apply Now</button></div>
-    <div class="card"><h3>🏥 Medical Support</h3><p>Health checkup, Emergency, Confidential Medical Care</p><button onclick="openLogin()">Apply Now</button></div>
-  </div>
-</section>
-
-<!-- DASHBOARD - AFTER LOGIN (HIDDEN FIRST) -->
-<section id="dashboard" style="display:none">
-  <h2>Welcome, <span id="dName">Rajkumar</span> 👋</h2>
-  <p id="dCourse">BTech - CSM (AiML) - Year 1 - Sec C | SRI DATTA INSTITUTE, Rangareddy</p>
-  <div class="grid3">
-    <div class="card"><h3>✅ My Profile</h3><p>50% Complete - Update now</p><button onclick="alert('Profile Page - Next Step')">Open →</button></div>
-    <div class="card"><h3>📝 My Marks</h3><p>Maths 85, Physics 78, Chemistry 92</p><button onclick="alert('Marks Page - Next Step')">Open →</button></div>
-    <div class="card"><h3>📄 Certificates</h3><p>2 Uploaded, 1 Pending Verify</p><button onclick="alert('Certificates - Next Step')">Open →</button></div>
-    <div class="card"><h3>🔒 Medical</h3><p>Private - Only You + Admin</p><button onclick="alert('Medical Private')">Open →</button></div>
-    <div class="card"><h3>💰 My Fees</h3><p>Pending ₹30,000 - Not Paid</p><button onclick="alert('Fees Page')">Open →</button></div>
-    <div class="card"><h3>👨‍💼 Admin View</h3><p>For Manager - View All Students</p><button onclick="adminLogin()">Admin Login →</button></div>
-  </div>
-  <button class="logoutBtn" onclick="logout()">Logout</button>
-</section>
-
-<!-- STUDENTS -->
-<section id="students">
-  <h2>Our Students - Success Stories</h2>
-  <div class="grid3">
-    <div class="card">👦 <b>Rajkumar</b><br>BTech CSM AiML<br>SRI DATTA Institute</div>
-    <div class="card">👧 <b>Priya</b><br>BSc Nursing<br>95% Marks</div>
-    <div class="card">👦 <b>Arjun</b><br>BTech CSE<br>Placed in IT Company</div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact" class="grey-bg">
-  <h2>Contact Us</h2>
-  <p>Home of Hope, Hyderabad, Telangana - 500001<br>Phone: +91 99999 99999 | Email: info@homeofhope.org</p>
-  <input placeholder="Your Name" style="max-width:400px">
-  <input placeholder="Your Message" style="max-width:400px">
-  <button class="orange">Send Message</button>
-</section>
-
-<footer>© 2026 Home of Hope - Aashrayam | Made with ❤️ for Students | Sri Sathya Sai Seva Organisation</footer>
-
-<!-- LOGIN POPUP -->
-<div id="loginModal" class="modal" style="display:none">
-  <div class="modal-box">
-    <h2>Login</h2>
-    <p style="font-size:13px">Student: 9999999999 / 1234<br>Admin: 8888888888 / 1234</p>
-    <select id="role"><option value="student">Student</option><option value="admin">Admin</option></select>
-    <input id="mobile" placeholder="Mobile Number">
-    <input id="pass" type="password" placeholder="Password">
-    <button class="orange" onclick="doLogin()">Login</button>
-    <p onclick="closeLogin()" style="cursor:pointer;color:#0081A7">Close ✕</p>
-    <p onclick="openSignup()" style="cursor:pointer">New Student? Sign Up</p>
-  </div>
+<div class="hero" id="home">
+<div>
+<span class="badge">✦ TRUSTED NGO • SINCE 2010</span>
+<h1>Empowering Education,<br>Building <em>Hope.</em></h1>
+<p>Home of Hope supports orphan & needy students with Education, Hostel, Food, Medical & Career Guidance — from School to Job.</p>
+<button class="btn" onclick="openLogin()">🎓 Student Login</button>
+<button class="btn btn-blue" onclick="openSignup()">Join as Student →</button>
+<div class="stats"><div><b>500+</b><br><span>Students Helped</span></div><div><b>50+</b><br><span>Colleges</span></div><div><b>100%</b><br><span>Free Support</span></div></div>
+</div>
+<div><img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=900&q=80"></div>
 </div>
 
-<!-- SIGNUP POPUP -->
-<div id="signupModal" class="modal" style="display:none">
-  <div class="modal-box">
-    <h2>Student Sign Up</h2>
-    <input id="sname" placeholder="Full Name">
-    <input id="smobile" placeholder="Mobile Number">
-    <input id="scollege" placeholder="College Name">
-    <input id="spass" type="password" placeholder="Password">
-    <button class="orange" onclick="doSignup()">Create Account</button>
-    <p onclick="closeSignup()" style="cursor:pointer;color:#0081A7">Close ✕</p>
-  </div>
-</div>
+<section id="about"><h2>Why Home of Hope?</h2><p class="sub">We don't just give money. We give a family, a home, and a future.</p>
+<div class="grid">
+<div class="card"><h3>🎓 Education</h3><p>School to BTech, Nursing, Degree — Full fees, books, laptop support.</p></div>
+<div class="card"><h3>🏠 Hostel & Food</h3><p>Safe hostel, daily food, medical care for all HOH students.</p></div>
+<div class="card"><h3>💼 Career & Job</h3><p>Skill training, Internship, Placement support after graduation.</p></div>
+</div></section>
 
-<script src="script.js"></script>
+<section id="programs" class="grey"><h2>Our Programs</h2><p class="sub">Choose your path. We will walk with you.</p>
+<div class="grid">
+<div class="card"><h3>📚 School Support</h3><p>Class 1 to 10 — Fees, Uniform, Books.</p><button onclick="openLogin()">Apply Now →</button></div>
+<div class="card"><h3>🎓 College Support</h3><p>Inter, Degree, BTech, Nursing — Full Support.</p><button onclick="openLogin()">Apply Now →</button></div>
+<div class="card"><h3>🏥 Medical Support</h3><p>Health checkup, Emergency, Confidential Care.</p><button onclick="openLogin()">Apply Now →</button></div>
+</div></section>
+
+<section id="dashboard">
+<h2>Welcome, <span id="dName">Rajkumar</span> 👋</h2><p id="dCourse" style="text-align:center">BTech - CSM (AiML) | SRI DATTA INSTITUTE, Rangareddy</p>
+<div class="dash-grid">
+<div class="card"><h3>✅ My Profile</h3><p>50% Complete — Update now</p><button>Open →</button></div>
+<div class="card"><h3>📝 My Marks</h3><p>Maths 85, Physics 78, Chemistry 92</p><button>Open →</button></div>
+<div class="card"><h3>📄 Certificates</h3><p>2 Uploaded, 1 Pending Verify</p><button>Open →</button></div>
+<div class="card"><h3>🔒 Medical</h3><p>Private — Only You + Admin</p><button>Open →</button></div>
+<div class="card"><h3>💰 My Fees</h3><p>Pending ₹30,000 — Not Paid</p><button>Open →</button></div>
+<div class="card"><h3>👨‍💼 Admin</h3><p>Manager View — All Students</p><button onclick="alert('Admin: Rajkumar, Priya, Arjun - Total 3 Students')">Open →</button></div>
+</div>
+<center><button class="btn" style="background:#666;margin-top:20px" onclick="location.reload()">Logout</button></center>
+</section>
+
+<section id="students"><h2>Success Stories</h2><p class="sub">Real students. Real hope.</p>
+<div class="grid">
+<div class="story"><div class="avatar">R</div><div><b>Rajkumar</b><br>BTech CSM AiML<br>SRI DATTA Institute</div></div>
+<div class="story"><div class="avatar" style="background:#0B6AB0">P</div><div><b>Priya</b><br>BSc Nursing<br>95% Marks</div></div>
+<div class="story"><div class="avatar" style="background:#00A651">A</div><div><b>Arjun</b><br>BTech CSE<br>Placed in IT Company</div></div>
+</div></section>
+
+<footer><h3>🏠 Home of Hope - Aashrayam</h3><p>Hyderabad, Telangana - 500001 | +91 99999 99999 | info@homeofhope.org</p><p style="margin-top:10px;font-size:13px;opacity:0.7">© 2026 Home of Hope | Made with ❤️ for Students</p></footer>
+
+<div id="loginModal" class="modal"><div class="modal-box"><h2>Login</h2><p style="font-size:13px;color:#666">Student: 9999999999 / 1234<br>Admin: 8888888888 / 1234</p><select id="role"><option value="student">Student</option><option value="admin">Admin</option></select><input id="mobile" placeholder="Mobile Number"><input id="pass" type="password" placeholder="Password"><button class="btn" style="width:100%" onclick="doLogin()">Login</button><p onclick="closeLogin()" style="cursor:pointer;color:#0B6AB0;margin-top:10px">Close ✕</p><p onclick="openSignup()" style="cursor:pointer">New? Sign Up</p></div></div>
+<div id="signupModal" class="modal"><div class="modal-box"><h2>Student Sign Up</h2><input id="sname" placeholder="Full Name"><input id="smobile" placeholder="Mobile Number"><input id="scollege" placeholder="College Name"><input id="spass" type="password" placeholder="Password"><button class="btn" style="width:100%" onclick="doSignup()">Create Account</button><p onclick="closeSignup()" style="cursor:pointer;color:#0B6AB0;margin-top:10px">Close ✕</p></div></div>
+
+<script>
+function openLogin(){document.getElementById('loginModal').style.display='flex'}
+function closeLogin(){document.getElementById('loginModal').style.display='none'}
+function openSignup(){closeLogin();document.getElementById('signupModal').style.display='flex'}
+function closeSignup(){document.getElementById('signupModal').style.display='none'}
+function doSignup(){let n=document.getElementById('sname').value,m=document.getElementById('smobile').value,c=document.getElementById('scollege').value,p=document.getElementById('spass').value;if(!n||!m||!p){alert('Fill Name, Mobile, Password');return}localStorage.setItem('hoh_name',n);localStorage.setItem('hoh_mobile',m);localStorage.setItem('hoh_college',c);localStorage.setItem('hoh_pass',p);alert('Account Created! Now Login');closeSignup();openLogin()}
+function doLogin(){let role=document.getElementById('role').value,m=document.getElementById('mobile').value,p=document.getElementById('pass').value;if(role==='student'&&((m==='9999999999'&&p==='1234')||(m===localStorage.getItem('hoh_mobile')&&p===localStorage.getItem('hoh_pass')&&m!==''))){closeLogin();document.getElementById('dashboard').style.display='block';document.getElementById('dashboard').scrollIntoView();if(m!=='9999999999'){document.getElementById('dName').innerText=localStorage.getItem('hoh_name');document.getElementById('dCourse').innerText=localStorage.getItem('hoh_college')}alert('Welcome Student ✅');return}if(role==='admin'&&m==='8888888888'&&p==='1234'){closeLogin();document.getElementById('dashboard').style.display='block';document.getElementById('dashboard').scrollIntoView();document.getElementById('dName').innerText='Admin - Manager';document.getElementById('dCourse').innerText='Admin Dashboard - Total Students: 3';alert('Welcome Admin ✅');return}alert('Wrong! Student: 9999999999/1234 Admin: 8888888888/1234')}
+</script>
 </body>
 </html>
